@@ -6,7 +6,7 @@
  * Copyright (c) 2026 BlacKraken Solutions. Todos los derechos reservados.
  */
 import "server-only";
-import { SignJWT, jwtVerify } from "jose";
+import { SignJWT, decodeJwt, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { env } from "@/lib/env";
 
@@ -68,6 +68,15 @@ export async function clearSessionCookie(): Promise<void> {
 export async function getSession(): Promise<SessionPayload | null> {
   const store = await cookies();
   return verifySession(store.get(COOKIE_NAME)?.value);
+}
+
+/** Segundos que le quedan a la sesión actual; 0 si no hay una válida. */
+export async function getSessionSecondsLeft(): Promise<number> {
+  const store = await cookies();
+  const token = store.get(COOKIE_NAME)?.value;
+  if (!(await verifySession(token))) return 0;
+  const { exp } = decodeJwt(token!);
+  return exp ? Math.max(0, exp - Math.floor(Date.now() / 1000)) : 0;
 }
 
 export const SESSION_COOKIE_NAME = COOKIE_NAME;
