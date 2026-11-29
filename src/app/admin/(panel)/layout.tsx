@@ -6,9 +6,10 @@
  * Copyright (c) 2026 BlacKraken Solutions. Todos los derechos reservados.
  */
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/auth/session";
+import { getSession, getSessionSecondsLeft } from "@/lib/auth/session";
 import { countPendingRequests } from "@/lib/quote-requests";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { SessionExpiryGuard } from "@/components/admin/session-expiry-guard";
 import { collections } from "@/lib/db/collections";
 import { countPendingReviews } from "@/lib/reviews/reviews";
 
@@ -86,6 +87,7 @@ export default async function PanelLayout({
       blogBorradoresPendientes={blogBorradoresPendientes}
     >
       {children}
+      <SessionExpiryGuard secondsLeft={await getSessionSecondsLeft()} />
     </AdminShell>
   );
 }
