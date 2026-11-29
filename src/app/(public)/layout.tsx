@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { CookieConsent } from "@/components/cookie-consent";
 import { NodesBackground } from "@/components/nodes-background";
 import { IntroOverlay } from "@/components/intro-overlay";
+import { NavigationLoader } from "@/components/navigation-loader";
 
 export default function PublicLayout({
   children,
@@ -32,6 +33,7 @@ export default function PublicLayout({
       </main>
       <SiteFooter />
       <CookieConsent />
+      <NavigationLoader />
     </div>
   );
 }

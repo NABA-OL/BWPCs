@@ -16,6 +16,9 @@ import { ButtonLink } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 import { ACCOUNTS_ENABLED } from "@/lib/user-auth/enabled";
 
+/** Margen para volver al menú tras salirse con el mouse sin que se cierre. */
+const MENU_CLOSE_DELAY_MS = 600;
+
 /**
  * Menú de escritorio que se abre en línea, hacia la izquierda de la
  * flechita — mismo truco de grid 0fr→1fr que el wordmark (ver .bw-grow en
@@ -37,12 +40,14 @@ function ExpandableNav({
   }
 
   function hide() {
-    closeTimer.current = setTimeout(() => setOpen(false), 150);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpen(false), MENU_CLOSE_DELAY_MS);
   }
 
+  // El contenedor ocupa todo el alto de la barra: moverse un poco arriba o abajo de las palabras no cierra el menú.
   return (
     <div
-      className="flex items-center"
+      className="flex h-16 items-center"
       onMouseEnter={show}
       onMouseLeave={hide}
       onKeyDown={(e) => {
