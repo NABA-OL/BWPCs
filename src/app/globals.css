@@ -116,7 +116,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .bw-loader-ink path {
     stroke-dasharray: 0.55 0.45;
-    opacity: 0.2;
+    fill-opacity: 0.08;
     animation:
       bw-loader-run 1.5s linear infinite,
       bw-loader-light 1.5s ease-in-out infinite;
@@ -144,10 +144,10 @@ body {
 @keyframes bw-loader-light {
   0%,
   100% {
-    opacity: 0.2;
+    fill-opacity: 0.08;
   }
   35% {
-    opacity: 1;
+    fill-opacity: 1;
   }
 }
 @keyframes bw-loader-dot {
