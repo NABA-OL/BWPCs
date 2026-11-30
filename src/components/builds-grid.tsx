@@ -8,6 +8,7 @@
  */
 
 import { useState, useEffect } from "react";
+import { BuildPhoto } from "@/components/build-photo";
 import { InstagramEmbed } from "@/components/instagram-embed";
 import { isInstagramUrl } from "@/lib/instagram";
 
@@ -39,17 +40,7 @@ function BuildCard({ b }: { b: Build }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="aspect-square overflow-hidden border border-hairline/50">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={b.imagenUrl}
-          alt={b.titulo}
-          // Cada ensamble se dibuja dos veces (carrusel móvil y grilla): lazy evita bajar la copia oculta.
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
-      </div>
+      <BuildPhoto src={b.imagenUrl} alt={b.titulo} />
       <div className="mt-3">
         <p className="text-lg font-bold leading-tight">{b.titulo}</p>
         {b.specs && (
