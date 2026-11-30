@@ -38,6 +38,7 @@ graphify-out/
 # vercel
 .vercel
 .claude
+.impeccable
 # typescript
 *.tsbuildinfo
 next-env.d.ts
@@ -49,3 +50,5 @@ next-env.d.ts
 # pruebas e2e (Playwright): capturas e informes locales
 /test-results/
 /playwright-report/
+CLAUDE.MD
+AGENT.MD
