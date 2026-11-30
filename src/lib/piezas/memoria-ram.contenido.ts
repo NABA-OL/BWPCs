@@ -372,7 +372,7 @@ export const MEMORIA_RAM_CONTENIDO: PiezaContenido<MemoriaRamParteId, MemoriaRam
       id: "ddr4",
       etiqueta: "DDR4",
       resumen: "Un módulo DIMM de DDR4 sin disipador, levantado sobre un tramo de ranura con su muesca alineada con la llave.",
-      etiquetaFigura: "Dibujo esquemático de un módulo DIMM de DDR4 sin disipador. La muesca se dibuja más grande para que se note, y su posición es ilustrativa. Los módulos reales cambian en color, disipador y cantidad de chips.",
+      etiquetaFigura: "Dibujo esquemático de un módulo DIMM de DDR4 sin disipador. La muesca se dibuja más grande para que se note; su posición se basa en planos de fabricante. Los módulos reales cambian en color, disipador y cantidad de chips.",
       notasPorParte: {
         muesca: "En DDR4 la muesca está en una posición distinta a la de DDR5; ese corte es el seguro que evita instalar la generación equivocada.",
         pmic: "En DDR4 el módulo no lleva PMIC: la regulación de voltaje se hace en la placa.",
@@ -382,7 +382,7 @@ export const MEMORIA_RAM_CONTENIDO: PiezaContenido<MemoriaRamParteId, MemoriaRam
       id: "ddr5",
       etiqueta: "DDR5",
       resumen: "Un módulo DIMM de DDR5 sin disipador, con su PMIC visible y la muesca alineada con la llave de la ranura.",
-      etiquetaFigura: "Dibujo esquemático de un módulo DIMM de DDR5 sin disipador. La muesca se dibuja más grande para que se note, y su posición es ilustrativa. Los módulos reales cambian en color, disipador y cantidad de chips.",
+      etiquetaFigura: "Dibujo esquemático de un módulo DIMM de DDR5 sin disipador. La muesca se dibuja más grande para que se note; su posición se basa en planos de fabricante. Los módulos reales cambian en color, disipador y cantidad de chips.",
       notasPorParte: {
         muesca: "En DDR5 la muesca queda en otra posición que en DDR4: al cambiar de generación en el dibujo puedes ver cómo se mueve.",
         pmic: "En DDR5 el PMIC está en el módulo y se ve como un chip pequeño aparte de los chips de memoria.",
